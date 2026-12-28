@@ -1006,23 +1006,20 @@ export default function App() {
         onEnded();
       };
       audio.onerror = () => {
-        playFallbackSynth(track, onEnded);
+        console.error('Ошибка воспроизведения файла:', track.fileName);
+        onEnded();
       };
       audioElemRef.current = audio;
-      audio.play().catch(() => {
-        playFallbackSynth(track, onEnded);
+      audio.play().catch((err) => {
+        console.error('Не удалось запустить аудио:', err);
+        onEnded();
       });
     } else {
-      playFallbackSynth(track, onEnded);
+      onEnded();
     }
   };
 
-  const playFallbackSynth = (track: AudioItem, onEnded: () => void) => {
-    const color = track.folder === '1_Red' ? 'red' : track.folder === '2_Yellow' ? 'yellow' : 'green';
-    soundEngine.playColorSynth(color, () => {
-      onEnded();
-    });
-  };
+      
 
   // =========================================================================
   // 2. ЗАВЕРШЕНИЕ СЕССИИ ФАБУЛЫ И ЗАПУСК ОТДЫХА ПЕРЕД БРТ
