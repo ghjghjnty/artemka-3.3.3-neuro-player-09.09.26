@@ -515,7 +515,7 @@ export const DoctorSettingsModal: React.FC<Props> = ({
               currentTheme === 'light' ? 'text-neutral-500' : 'text-neutral-400'
             }`}
           >
-            Артёмка 3.3.2
+            Артёмка 3.3.3
           </span>
 
           <div className="flex items-center gap-2">
