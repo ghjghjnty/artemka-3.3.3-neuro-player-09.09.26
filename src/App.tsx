@@ -1006,18 +1006,24 @@ export default function App() {
         onEnded();
       };
       audio.onerror = () => {
-        console.error('Ошибка воспроизведения файла:', track.fileName);
-        onEnded();
+        playFallbackSynth(track, onEnded);
       };
       audioElemRef.current = audio;
-      audio.play().catch((err) => {
-        console.error('Не удалось запустить аудио:', err);
-        onEnded();
+      audio.play().catch(() => {
+        playFallbackSynth(track, onEnded);
       });
     } else {
-      onEnded();
+      playFallbackSynth(track, onEnded);
     }
   };
+
+  const playFallbackSynth = (track: AudioItem, onEnded: () => void) => {
+    const color = track.folder === '1_Red' ? 'red' : track.folder === '2_Yellow' ? 'yellow' : 'green';
+    soundEngine.playColorSynth(color, () => {
+      onEnded();
+    });
+  };
+
 
       
 
