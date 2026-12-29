@@ -1139,11 +1139,19 @@ export default function App() {
     };
     const folderColor = currentCycleColorRef.current || allowedTrafficColor || 'red';
     const targetFolder = folderMap[folderColor];
-    let queue = brtQueue;
+        let queue = brtQueue;
     if (queue.length === 0) {
       queue = scanFolderForBrt(targetFolder, files);
       setBrtQueue(queue);
+    } else {
+      // Подставляем свежие рабочие ссылки из актуального списка files для сохранённой очереди БРТ
+      queue = queue.map((qItem) => {
+        const fresh = files.find((f) => f.id === qItem.id);
+        return fresh ? { ...qItem, customBlobUrl: fresh.customBlobUrl } : qItem;
+      });
+      setBrtQueue(queue);
     }
+
 
     if (queue.length === 0) {
       showEmptyAndOpenFilePicker(targetFolder);
